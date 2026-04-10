@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Review - Adversarial Paper Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>👻 Ghost Review</h1>
+                <p>Adversarial Peer Review Analysis Tool</p>
+            </div>
+            <div class="reviewer-badge">
+                <span>REVIEWER 2</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Paper Section -->
+            <section class="paper-section">
+                <div class="section-title">📄 Paper Under Review</div>
+                
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <h2>Impact of Orbital Debris on Future Space Operations: A Risk Assessment Model</h2>
+                        <div class="paper-meta">
+                            <span class="authors">Authors: Chen et al., 2024</span>
+                            <span class="journal">Published: Advances in Space Research</span>
+                            <span class="doi">DOI: 10.1016/j.asr.2024.01.015</span>
+                        </div>
+                    </div>
+
+                    <div class="abstract-section">
+                        <h3>Abstract</h3>
+                        <p class="abstract-text">
+                            Orbital debris poses an escalating threat to operational spacecraft and future space missions. This study presents a Monte Carlo-based risk assessment model to evaluate debris impact probability on low Earth orbit (LEO) constellation operations. Our model integrates current debris catalog data, conjunction assessment algorithms, and empirical collision cross-sections. We simulate 100,000 orbital scenarios over a 10-year period and estimate collision probability at ~0.8% annually for a typical 10-satellite LEO constellation. Results indicate that passive tracking systems can reduce collision risk by 34%, while active debris removal (ADR) operations could mitigate risk by up to 67%. We conclude that a hybrid approach combining improved tracking and selective ADR offers the most cost-effective risk mitigation strategy for future constellation operations.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Strengths Section -->
+            <section class="strengths-section">
+                <div class="section-title">✅ Identified Strengths</div>
+                <div class="points-grid">
+                    <div class="point-card strength">
+                        <div class="point-icon">✓</div>
+                        <div class="point-content">
+                            <h4>Comprehensive Methodology</h4>
+                            <p>Monte Carlo approach with 100,000 simulations provides robust statistical foundation</p>
+                        </div>
+                    </div>
+                    <div class="point-card strength">
+                        <div class="point-icon">✓</div>
+                        <div class="point-content">
+                            <h4>Practical Relevance</h4>
+                            <p>Addresses real industry challenge with concrete numerical estimates</p>
+                        </div>
+                    </div>
+                    <div class="point-card strength">
+                        <div class="point-icon">✓</div>
+                        <div class="point-content">
+                            <h4>Multi-factor Analysis</h4>
+                            <p>Integrates tracking systems and ADR mitigation strategies</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weaknesses Section -->
+            <section class="weaknesses-section">
+                <div class="section-title">⚠️ Critical Weaknesses (Reviewer 2)</div>
+                
+                <div class="weakness-item">
+                    <div class="weakness-header">
+                        <span class="weakness-num">1</span>
+                        <h3>Underestimated Impact Velocity Distribution</h3>
+                        <span class="severity critical">Critical</span>
+                    </div>
+                    <div class="weakness-body">
+                        <p><strong>Issue:</strong> The paper references "empirical collision cross-sections" but fails to adequately address the velocity distribution of debris particles, which ranges from 3-30 km/s. The authors appear to assume a single average velocity throughout their Monte Carlo simulations.</p>
+                        <p><strong>Evidence Gap:</strong> No discussion of how relative velocities affect collision severity, energy transfer, or fragmentary cascade effects. This is particularly problematic given the Kessler Syndrome implications.</p>
+                        <p><strong>Impact:</strong> Risk quantification likely produces false precision. The reported 0.8% annual collision probability may be significantly underestimated when accounting for the full velocity spectrum.</p>
+                    </div>
+                </div>
+
+                <div class="weakness-item">
+                    <div class="weakness-header">
+                        <span class="weakness-num">2</span>
+                        <h3>Debris Catalog Limitations Not Addressed</h3>
+                        <span class="severity critical">Critical</span>
+                    </div>
+                    <div class="weakness-body">
+                        <p><strong>Issue:</strong> Authors state integration of "current debris catalog data" but omit critical limitations. The NORAD/ESA catalogs only track objects >10cm; untracked fragmentation events create highly uncertain debris populations.</p>
+                        <p><strong>Missing Analysis:</strong> No sensitivity analysis on catalog completeness. Statistically, ~90% of debris mass remains uncatalogued below detection thresholds. This creates massive uncertainty in the risk model.</p>
+                        <p><strong>Methodological Concern:</strong> The study therefore models only observable debris, potentially missing the largest contributors to collision risk. Publishing risk estimates without this caveat risks misguiding policy decisions.</p>
+                    </div>
+                </div>
+
+                <div class="weakness-item">
+                    <div class="weakness-header">
+                        <span class="weakness-num">3</span>
+                        <h3>Unrealistic ADR Mitigation Claims</h3>
+                        <span class="severity major">Major</span>
+                    </div>
+                    <div class="weakness-body">
+                        <p><strong>Issue:</strong> Claim that ADR operations could reduce risk by 67% lacks necessary detail on:
+                        <ul>
+                            <li>Which debris objects would be targeted (current paper provides no selection criteria)</li>
+                            <li>ADR operational tempo (how many objects per year?)</li>
+                            <li>Technology maturity assumptions (most ADR systems are still in development)</li>
+                            <li>Cost-benefit tradeoff analysis (claimed "most cost-effective" without quantifying costs)</li>
+                        </ul></p>
+                        <p><strong>Literature Gap:</strong> Recent ADR feasibility studies (e.g., ESA's ClearSpace missions, 2024) suggest removing high-risk objects at 2-5/year tempo. At this rate, 67% risk reduction would require 15-20 years. Paper doesn't acknowledge this timeline constraint.</p>
+                    </div>
+                </div>
+
+                <div class="weakness-item">
+                    <div class="weakness-header">
+                        <span class="weakness-num">4</span>
+                        <h3>Insufficient Validation Against Observational Data</h3>
+                        <span class="severity major">Major</span>
+                    </div>
+                    <div class="weakness-body">
+                        <p><strong>Issue:</strong> Model validation section is conspicuously absent. No comparison of simulated collision rates against historical collision/conjunction data from spacecraft operators (ISS, Starlink, etc.).</p>
+                        <p><strong>Verification Problem:</strong> ISS avoidance maneuvers ~10-30/year; Starlink reports similar conjunction rates. If model can't reproduce historical observed rates, credibility of future projections is questionable.</p>
+                        <p><strong>Request:</strong> Paper requires hindcast validation showing model accuracy against last 5-10 years of operationally confirmed conjunction events.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Suggestions Section -->
+            <section class="suggestions-section">
+                <div class="section-title">🔧 Constructive Suggestions for Revision</div>
+                
+                <div class="suggestion-item">
+                    <span class="sugg-num">A</span>
+                    <div>
+                        <h4>Refine Velocity-Dependent Risk Model</h4>
+                        <p>Implement energy-dependent fragmentation modeling (MASTER or ORDEM debris evolution models). Stratify collision scenarios by impact velocity regimes: low (~3-5 km/s), intermediate (~8-15 km/s), catastrophic (>20 km/s). Show how risk varies by debris size-velocity correlations.</p>
+                    </div>
+                </div>
+
+                <div class="suggestion-item">
+                    <span class="sugg-num">B</span>
+                    <div>
+                        <h4>Quantify Catalog Uncertainty Bounds</h4>
+                        <p>Present results with uncertainty ranges reflecting catalog incompleteness. Perform sensitivity analysis: Model scenarios with 50%, 75%, 90% catalog completeness assumptions. Show how statistical uncertainty grows with smaller debris sizes. Cite recent ESA/NASA studies quantifying catalog-size relationships.</p>
+                    </div>
+                </div>
+
+                <div class="suggestion-item">
+                    <span class="sugg-num">C</span>
+                    <div>
+                        <h4>Develop Realistic ADR Implementation Roadmap</h4>
+                        <p>Replace generic "67% risk reduction" with scenario-based analysis: (1) ADR targets top 50 pieces - year 1 impact, (2) ADR at 5 objects/year - 20-year projection, (3) combined with tracking upgrades - incremental benefits. Include cost per debris object removed and threshold for cost-effectiveness.</p>
+                    </div>
+                </div>
+
+                <div class="suggestion-item">
+                    <span class="sugg-num">D</span>
+                    <div>
+                        <h4>Add Validation Against Historical Data</h4>
+                        <p>Retrospectively run model against debris environment from 2014-2024. Compare predicted collision probability against (a) historical Iridium-Cosmos collision (2009), (b) ISS avoidance maneuver frequency, (c) Starlink/OneWeb conjunction event logs. Achieve >85% correspondence or revise model assumptions.</p>
+                    </div>
+                </div>
+
+                <div class="suggestion-item">
+                    <span class="sugg-num">E</span>
+                    <div>
+                        <h4>Clarify Policy Implications</h4>
+                        <p>Add discussion section addressing: Does 0.8% annual risk justify mandatory constellation spacing regulations? What risk threshold triggers ADR requirements? How do results inform licensing decisions for future mega-constellations? Current framing could mislead policymakers.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommendation Section -->
+            <section class="recommendation-section">
+                <div class="section-title">📋 Reviewer 2 Recommendation</div>
+                <div class="recommendation-card">
+                    <div class="recommendation-header">
+                        <span class="rec-status">REJECT - MAJOR REVISIONS REQUIRED</span>
+                    </div>
+                    <div class="recommendation-body">
+                        <p><strong>Rationale:</strong></p>
+                        <p>While the paper tackles an important problem and employs a reasonable Monte Carlo framework, it oversimplifies critical aspects of orbital debris physics and risk quantification. The underestimation of debris population variability, lack of velocity distribution analysis, and absence of model validation against historical data undermine the reliability of the numerical conclusions.</p>
+                        
+                        <p>Most concerning: The ADR mitigation claims lack specificity and may mislead policy stakeholders regarding technological readiness and implementation timelines. The paper reads more as an advocacy piece for ADR deployment than a rigorous risk assessment.</p>
+                        
+                        <p><strong>Path Forward:</strong></p>
+                        <p>With substantial revisions addressing the four weaknesses above, this could become a solid contribution to the debris risk literature. The authors should:</p>
+                        <ol>
+                            <li>Incorporate debris velocity distributions and collision energy models</li>
+                            <li>Quantify all uncertainty sources explicitly</li>
+                            <li>Validate against 10 years of operational conjunction data</li>
+                            <li>Replace speculative ADR claims with scenario analysis</li>
+                        </ol>
+                        
+                        <p><strong>Estimated Timeline:</strong> 3-4 months for substantial revisions, then re-review required.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Metadata Section -->
+            <section class="metadata-section">
+                <div class="metadata-grid">
+                    <div class="metadata-item">
+                        <span class="label">Review Date:</span>
+                        <span class="value">April 10, 2026</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="label">Reviewer:</span>
+                        <span class="value">Reviewer 2 (Anonymous)</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="label">Affiliation:</span>
+                        <span class="value">Space Operations & Debris Assessment</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="label">Review Expertise:</span>
+                        <span class="value">Orbital Debris, Risk Assessment, Constellation Operations</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Note -->
+            <section class="footer-note">
+                <p>This is a fictional adversarial peer review for educational purposes. While based on realistic debris research concerns, the specific paper is synthesized as an example of rigorous critical analysis in academic peer review.</p>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Ghost Review - Adversarial Paper Analysis Tool | Captain Rank Challenge</p>
+            <p>Real space science research meets constructive criticism</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

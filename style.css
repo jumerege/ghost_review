@@ -1,0 +1,479 @@
+/* Root Variables */
+:root {
+    --primary-color: #00d4ff;
+    --primary-dark: #0099cc;
+    --secondary-color: #ff6b35;
+    --danger-color: #ef476f;
+    --warning-color: #ffc857;
+    --success-color: #06d6a0;
+    --bg-dark: #0a0e27;
+    --bg-grad: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #16213e 100%);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #b0b8c7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg-grad);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 0% 0%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(255, 107, 53, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 107, 53, 0.05));
+    border-bottom: 2px solid var(--card-border);
+    padding: 30px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ff6b6b, #ff1744);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 5px;
+}
+
+.header-content p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.reviewer-badge {
+    background: linear-gradient(135deg, #ff1744, #d50000);
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.3);
+}
+
+/* Main */
+main {
+    flex: 1;
+    padding: 30px 20px;
+    overflow-y: auto;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Paper Section */
+.paper-section {
+    margin-bottom: 40px;
+}
+
+.paper-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.paper-header h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.paper-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.paper-meta span {
+    background: var(--card-bg);
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.authors { color: var(--primary-color); }
+.journal { color: var(--warning-color); }
+.doi { color: var(--success-color); }
+
+.abstract-section h3 {
+    color: var(--primary-color);
+    margin: 20px 0 10px 0;
+    font-size: 1.1rem;
+}
+
+.abstract-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 15px;
+    border-left: 3px solid var(--primary-color);
+    border-radius: 5px;
+}
+
+/* Strengths Section */
+.strengths-section {
+    margin-bottom: 40px;
+}
+
+.points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.point-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.point-card.strength {
+    border-left: 4px solid var(--success-color);
+}
+
+.point-card:hover {
+    border-color: var(--primary-color);
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.point-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.point-card h4 {
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.point-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Weaknesses Section */
+.weaknesses-section {
+    margin-bottom: 40px;
+}
+
+.weakness-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-left: 4px solid var(--danger-color);
+}
+
+.weakness-header {
+    background: rgba(239, 71, 111, 0.1);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.weakness-num {
+    background: var(--danger-color);
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.weakness-header h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    flex: 1;
+}
+
+.severity {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.severity.critical {
+    background: var(--danger-color);
+    color: white;
+}
+
+.severity.major {
+    background: var(--warning-color);
+    color: #333;
+}
+
+.weakness-body {
+    padding: 20px;
+    font-size: 0.95rem;
+}
+
+.weakness-body p {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.weakness-body strong {
+    color: var(--text-primary);
+}
+
+.weakness-body ul {
+    margin-left: 20px;
+    margin-bottom: 12px;
+}
+
+.weakness-body li {
+    margin-bottom: 8px;
+}
+
+/* Suggestions Section */
+.suggestions-section {
+    margin-bottom: 40px;
+}
+
+.suggestion-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--success-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 20px;
+}
+
+.sugg-num {
+    background: var(--success-color);
+    color: #000;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.suggestion-item h4 {
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.suggestion-item p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+/* Recommendation Section */
+.recommendation-section {
+    margin-bottom: 40px;
+}
+
+.recommendation-card {
+    background: linear-gradient(135deg, rgba(239, 71, 111, 0.1), rgba(255, 23, 68, 0.05));
+    border: 2px solid var(--danger-color);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.recommendation-header {
+    background: linear-gradient(135deg, #ff1744, #d50000);
+    padding: 20px;
+    text-align: center;
+}
+
+.rec-status {
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.recommendation-body {
+    padding: 25px;
+    color: var(--text-secondary);
+}
+
+.recommendation-body p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.recommendation-body strong {
+    color: var(--text-primary);
+}
+
+.recommendation-body ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.recommendation-body li {
+    margin-bottom: 10px;
+}
+
+/* Metadata Section */
+.metadata-section {
+    margin-bottom: 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.metadata-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.metadata-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.metadata-item .label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.metadata-item .value {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Footer Note */
+.footer-note {
+    background: rgba(0, 212, 255, 0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(255, 107, 53, 0.02));
+    border-top: 1px solid var(--card-border);
+    padding: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .header-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .weakness-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .weakness-header h3 {
+        font-size: 1rem;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
